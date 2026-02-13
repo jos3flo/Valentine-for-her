@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Be My Valentine 💘</title>
+  <style>
+    :root{
+      --bg1:#ffedf3;
+      --bg2:#ffe1ea;
+      --card:#ffffffcc;
+      --text:#1f1f1f;
+      --muted:#6b6b6b;
+      --pink:#ff3b7a;
+      --pink2:#ff6b9a;
+      --shadow: 0 18px 50px rgba(0,0,0,.12);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, var(--bg2), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, #ffd1df, transparent 60%),
+        radial-gradient(900px 500px at 30% 90%, #ffe7ef, transparent 60%),
+        linear-gradient(180deg, var(--bg1), #fff);
+      overflow:hidden;
+    }
+
+    /* Floating hearts background */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.55;
+      filter: blur(.2px);
+    }
+    .heart{
+      position:absolute;
+      font-size: clamp(14px, 2.2vw, 26px);
+      animation: floatUp linear infinite;
+      transform: translateY(120vh);
+      user-select:none;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(120vh) translateX(0) rotate(0deg); }
+      to{ transform: translateY(-30vh) translateX(60px) rotate(12deg); }
+    }
+
+    .wrap{
+      width:min(920px, 92vw);
+      padding: 26px 0;
+      position:relative;
+      z-index:1;
+    }
+    .card{
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 4vw, 34px);
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.65);
+      border:1px solid rgba(255,255,255,.7);
+      font-weight:600;
+      color: #cc0b4f;
+      letter-spacing:.2px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.05;
+    }
+    p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height:1.45;
+    }
+    .row{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 16px;
+    }
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight:700;
+      font-size: 16px;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 12px 24px rgba(255,59,122,.22);
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn-yes{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+    }
+    .btn-yes:hover{ box-shadow: 0 16px 30px rgba(255,59,122,.28); }
+    .btn-no{
+      background: rgba(255,255,255,.8);
+      border: 1px solid rgba(0,0,0,.08);
+      color:#333;
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+      position:relative;
+    }
+    .btn-no:hover{ box-shadow: 0 14px 22px rgba(0,0,0,.08); }
+
+    .footer{
+      margin-top:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      color: rgba(0,0,0,.45);
+      font-size: 13px;
+    }
+    .progress{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(0,0,0,.12);
+    }
+    .dot.on{ background: var(--pink); }
+
+    /* “Pages” */
+    .page{ display:none; }
+    .page.active{ display:block; animation: pop .35s ease; }
+    @keyframes pop{
+      from{ opacity:0; transform: translateY(10px) scale(.985); }
+      to{ opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* Photo section */
+    .photoWrap{
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(0,0,0,.08);
+      background:#fff;
+    }
+    .photo{
+      width:100%;
+      display:block;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+    .loveNote{
+      padding: 16px 16px 18px;
+    }
+    .loveNote h2{
+      margin:0 0 8px;
+      font-size: clamp(22px, 2.8vw, 30px);
+    }
+    .loveNote p{
+      margin:0;
+      color:#333;
+      font-size: clamp(15px, 1.8vw, 18px);
+    }
+
+    /* Small screen tweak */
+    @media (max-width:520px){
+      .btn{ width:100%; justify-content:center; }
+      .row{ flex-direction:column; align-items:stretch; }
+      .footer{ justify-content:center; text-align:center; }
+    }
+
+    /* Tiny toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(28,28,28,.88);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 10;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <!-- PAGE 1 -->
+      <section class="page active" id="p1">
+        <div class="badge">💌 Valentine’s Question #1</div>
+        <h1>Will you be my Valentine?</h1>
+        <p>Just a simple question… with a very important answer. 💘</p>
+
+        <div class="row">
+          <button class="btn btn-yes" id="p1yes">Yes 💖</button>
+          <button class="btn btn-no" id="p1no">No 🙈</button>
+        </div>
+
+        <div class="footer">
+          <div class="progress" aria-label="Progress">
+            <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div>Made with love ✨</div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page" id="p2">
+        <div class="badge">💍 Valentine’s Question #2</div>
+        <h1>Will you be my Valentine, forever?</h1>
+        <p>Okay… now for the real one. 😌❤️</p>
+
+        <div class="row">
+          <button class="btn btn-yes" id="p2yes">Yes, forever 💞</button>
+          <button class="btn btn-no" id="p2no">No 😭</button>
+        </div>
+
+        <div class="footer">
+          <div class="progress" aria-label="Progress">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot"></span>
+          </div>
+          <div>Almost there…</div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page" id="p3">
+        <div class="badge">📸 Us</div>
+        <h1>My favorite person ❤️</h1>
+        <p>Here’s the truth:</p>
+
+        <div class="photoWrap">
+          <!-- Put IMG_4161.jpeg in the same folder as this index.html -->
+          <img class="photo" src="IMG_4161.jpeg" alt="Us together" />
+          <div class="loveNote">
+            <h2>I can’t wait to have kids with you.</h2>
+            <p>You’re my forever. You complete me.</p>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="progress" aria-label="Progress">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span>
+          </div>
+          <div>Happy Valentine’s Day 💘</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">👀 try again</div>
+
+  <script>
+    // ----- Hearts background
+    const heartsEl = document.getElementById('hearts');
+    const heartChars = ["💗","💖","💘","💝","💕","💞","❤️"];
+    const heartCount = 18;
+
+    for (let i=0; i<heartCount; i++){
+      const s = document.createElement('div');
+      s.className = 'heart';
+      s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.animationDuration = (8 + Math.random()*10) + 's';
+      s.style.animationDelay = (-Math.random()*12) + 's';
+      s.style.opacity = (0.35 + Math.random()*0.55);
+      heartsEl.appendChild(s);
+    }
+
+    // ----- Page navigation
+    const pages = ["p1","p2","p3"].map(id => document.getElementById(id));
+    function showPage(n){
+      pages.forEach((p,i)=> p.classList.toggle('active', i===n));
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // ----- Tiny toast helper
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.classList.remove('show'), 1200);
+    }
+
+    // ----- Playful "No" button behavior
+    function dodge(btn){
+      const jitter = 120;
+      const x = (Math.random()*jitter) - jitter/2;
+      const y = (Math.random()*jitter) - jitter/2;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      setTimeout(()=> btn.style.transform = '', 260);
+    }
+
+    // PAGE 1
+    document.getElementById('p1yes').addEventListener('click', ()=> showPage(1));
+    const p1no = document.getElementById('p1no');
+    p1no.addEventListener('mouseenter', ()=> { dodge(p1no); showToast("No is not available 😌"); });
+    p1no.addEventListener('click', ()=> showToast("C’monnn 😭 hit Yes"));
+
+    // PAGE 2
+    document.getElementById('p2yes').addEventListener('click', ()=> showPage(2));
+    const p2no = document.getElementById('p2no');
+    p2no.addEventListener('mouseenter', ()=> { dodge(p2no); showToast("Wrong button 😅"); });
+    p2no.addEventListener('click', ()=> showToast("Try ‘Yes, forever’ 💞"));
+  </script>
+</body>
+</html>
